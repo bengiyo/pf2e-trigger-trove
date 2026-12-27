@@ -1,0 +1,273 @@
+[
+  {
+    "folder": "Feats & Features",
+    "id": "HoJS1mrD1nGN0AuV",
+    "name": "Panic the Dead",
+    "nodes": [
+      {
+        "id": "5Zk6OuqPQTUZjuIW",
+        "inputs": {
+          "for": {
+            "value": "saving-throw"
+          }
+        },
+        "outs": {
+          "out": {
+            "connection": "oCCIxa44C7FVmthz:ins:in"
+          }
+        },
+        "position": {
+          "x": -326.25,
+          "y": 400.02777777777777
+        },
+        "state": "check",
+        "type": "check-roll-event"
+      },
+      {
+        "id": "oCCIxa44C7FVmthz",
+        "inputs": {
+          "options": {
+            "connection": "5Zk6OuqPQTUZjuIW:outputs:options"
+          },
+          "predicate": {
+            "value": "[\n  \"item:type:spell\",\n  \"item:slug:heal\"\n]"
+          }
+        },
+        "outs": {
+          "true": {
+            "connection": "GJB5gU8MqHRz8Fpv:ins:in"
+          }
+        },
+        "position": {
+          "x": -60.111111111111086,
+          "y": 276.0555555555555
+        },
+        "type": "match-predicate"
+      },
+      {
+        "id": "U80Tabm7jNohQrX1",
+        "inputs": {
+          "input": {
+            "connection": "LrRabhMPUpozsnvQ:outputs:entry"
+          }
+        },
+        "outs": {
+          "criticalFailure": {
+            "connection": "0dqrUhJhUYKugTUU:ins:in"
+          },
+          "failure": {
+            "connection": "61AXbWhTHYTiEbAP:ins:in"
+          }
+        },
+        "position": {
+          "x": 890.1452991452991,
+          "y": 341.6111111111111
+        },
+        "type": "split-outcome"
+      },
+      {
+        "id": "LrRabhMPUpozsnvQ",
+        "inputs": {
+          "entry": {
+            "connection": "5Zk6OuqPQTUZjuIW:outputs:outcome"
+          }
+        },
+        "position": {
+          "x": 736.2222222222222,
+          "y": 497.1944444444444
+        },
+        "type": "__variable_getter__"
+      },
+      {
+        "id": "0dqrUhJhUYKugTUU",
+        "inputs": {
+          "condition": {
+            "value": "frightened"
+          },
+          "target": {
+            "connection": "HPz7vhZcaEv6NkAk:outputs:entry"
+          },
+          "max": {
+            "value": 1
+          }
+        },
+        "outs": {
+          "out": {
+            "connection": "8ENa1yr5DviwRr3p:ins:in"
+          }
+        },
+        "position": {
+          "x": 1221.6373626373627,
+          "y": 192.50000000000003
+        },
+        "type": "increase-condition"
+      },
+      {
+        "id": "HPz7vhZcaEv6NkAk",
+        "inputs": {
+          "entry": {
+            "connection": "5Zk6OuqPQTUZjuIW:outputs:roller"
+          }
+        },
+        "position": {
+          "x": 1079.2857142857147,
+          "y": 516.8928571428571
+        },
+        "type": "__variable_getter__"
+      },
+      {
+        "id": "8ENa1yr5DviwRr3p",
+        "inputs": {
+          "condition": {
+            "value": "fleeing"
+          },
+          "name": {
+            "value": "Effect: Panic the Dead (Critical Failure)"
+          },
+          "origin": {
+            "connection": "udFZPz0XLFE7fU0t:outputs:entry"
+          },
+          "pf2eImg": {
+            "value": "systems/pf2e/icons/spells/fear.webp"
+          },
+          "sf2eImg": {
+            "value": "systems/sf2e/icons/spells/fear.webp"
+          },
+          "slug": {
+            "value": "trigger-trove-panic-the-dead"
+          },
+          "target": {
+            "connection": "VX3YqBBrLOTbErEb:outputs:entry"
+          }
+        },
+        "position": {
+          "x": 1500.923076923077,
+          "y": 36.400000000000006
+        },
+        "type": "create-condition"
+      },
+      {
+        "id": "udFZPz0XLFE7fU0t",
+        "inputs": {
+          "entry": {
+            "connection": "5Zk6OuqPQTUZjuIW:outputs:item"
+          }
+        },
+        "position": {
+          "x": 1332,
+          "y": 379
+        },
+        "type": "__variable_getter__"
+      },
+      {
+        "id": "61AXbWhTHYTiEbAP",
+        "inputs": {
+          "condition": {
+            "value": "frightened"
+          },
+          "target": {
+            "connection": "HPz7vhZcaEv6NkAk:outputs:entry"
+          },
+          "max": {
+            "value": 1
+          }
+        },
+        "position": {
+          "x": 1224.7802197802198,
+          "y": 434.50000000000006
+        },
+        "type": "increase-condition"
+      },
+      {
+        "id": "VX3YqBBrLOTbErEb",
+        "inputs": {
+          "entry": {
+            "connection": "5Zk6OuqPQTUZjuIW:outputs:roller"
+          }
+        },
+        "position": {
+          "x": 1290.4285714285716,
+          "y": 92.28571428571415
+        },
+        "type": "__variable_getter__"
+      },
+      {
+        "type": "has-option",
+        "position": {
+          "x": 631.3333333333333,
+          "y": 352.33333333333326
+        },
+        "id": "bFQ6HfQc9JWzv8js",
+        "inputs": {
+          "option": {
+            "value": "self:trait:undead"
+          },
+          "target": {
+            "connection": "zKFZcjz6sIxtwbVs:outputs:entry"
+          }
+        },
+        "outs": {
+          "true": {
+            "connection": "U80Tabm7jNohQrX1:ins:in"
+          }
+        }
+      },
+      {
+        "inputs": {
+          "entry": {
+            "connection": "5Zk6OuqPQTUZjuIW:outputs:roller"
+          }
+        },
+        "type": "__variable_getter__",
+        "position": {
+          "x": 478.46031746031747,
+          "y": 445.1468253968254
+        },
+        "id": "zKFZcjz6sIxtwbVs"
+      },
+      {
+        "type": "has-item",
+        "position": {
+          "x": 222.69047619047615,
+          "y": 301.56349206349194
+        },
+        "id": "GJB5gU8MqHRz8Fpv",
+        "inputs": {
+          "pf2e": {
+            "value": "Compendium.pf2e.feats-srd.Item.PGyzFBwuTgypU8cD"
+          },
+          "target": {
+            "connection": "5Zk6OuqPQTUZjuIW:outputs:origin"
+          }
+        },
+        "outs": {
+          "true": {
+            "connection": "bFQ6HfQc9JWzv8js:ins:in"
+          }
+        }
+      }
+    ],
+    "priority": 0,
+    "tags": [
+      "pf2e",
+      "sf2e"
+    ],
+    "variables": {
+      "5Zk6OuqPQTUZjuIW:outputs:item": {
+        "isArray": false,
+        "label": "Spell",
+        "type": "item"
+      },
+      "5Zk6OuqPQTUZjuIW:outputs:outcome": {
+        "isArray": false,
+        "label": "Outcome",
+        "type": "outcome"
+      },
+      "5Zk6OuqPQTUZjuIW:outputs:roller": {
+        "isArray": false,
+        "label": "Roller",
+        "type": "target"
+      }
+    }
+  }
+]
